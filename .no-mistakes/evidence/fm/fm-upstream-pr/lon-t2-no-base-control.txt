@@ -1,0 +1,33 @@
+# K. no-base control: a local-only task with no base behaves exactly as before
+  before: checkout=dev main=729248d dev=757f832 origin/HEAD=origin/main
+$ FM_HOME=$LAB bin/fm-spawn.sh lon-t2 $LAB/projects/demo "sh $LAB/worker.sh lon-t2" --backend herdr --mode local-only --yolo off
+spawned lon-t2 harness=sh kind=ship mode=local-only yolo=off window=fm-lab-lobase-411462-17506:w5:p2 worktree=$LAB/treehouse/.treehouse/demo-9d93f0/1/demo
+spawn exit=0
+  worker: worker cwd: $LAB/treehouse/.treehouse/demo-9d93f0/1/demo
+  worker: worker start HEAD: 729248d2491c61999f77feb2a3fc298233a8630c (initial on main)
+  worker: worker toplevel: $LAB/treehouse/.treehouse/demo-9d93f0/1/demo
+  worker: created branch fm/lon-t2
+  worker: committed e5afd69eb96798e41320c54ea607b8f99c4df9f8
+  worker: appended done line
+  meta base_branch line: 0 (0 = none recorded)
+  done-gate exit=0
+$ FM_HOME=$LAB bin/fm-review-diff.sh lon-t2 --stat
+diff base: origin/main
+ lon-t2.txt | 1 +
+ 1 file changed, 1 insertion(+)
+exit=0
+$ FM_HOME=$LAB bin/fm-merge-local.sh lon-t2      # primary checkout still on dev
+error: $LAB/projects/demo is on 'dev', expected default branch 'main'; cannot merge safely
+exit=1
+  (checkout main)
+$ FM_HOME=$LAB bin/fm-merge-local.sh lon-t2
+merged fm/lon-t2 into local main (729248d2491c61999f77feb2a3fc298233a8630c -> e5afd69) in $LAB/projects/demo
+exit=0
+$ FM_HOME=$LAB bin/fm-teardown.sh lon-t2
+fm-gate-refuse: gate agent lifecycle permitted only against lab home $LAB
+
+🌳 Worktree returned to pool.
+teardown lon-t2 complete (window fm-lab-lobase-411462-17506:w5:p2, worktree $LAB/treehouse/.treehouse/demo-9d93f0/1/demo)
+Backlog: lon-t2 just finished (this home keeps no markdown backlog at $LAB/data/backlog.md). Update $LAB/data/backlog.md - move lon-t2 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit=0
+  after: main log: e5afd69 add lon-t2.txt for lon-t2|729248d initial on main| dev=757f832 origin/HEAD=origin/main

@@ -1,0 +1,23 @@
+$ FM_HOME=$LAB bin/fm-brief.sh adv-g1 demo --mode no-mistakes --forge gerrit --base-branch dev
+error: fm-brief.sh --base-branch: a base branch is not supported on forge=gerrit
+exit=1
+$ FM_HOME=$LAB bin/fm-brief.sh adv-f1 demo --mode direct-PR --forge forgejo --base-branch dev
+error: fm-brief.sh --base-branch: a base branch is not supported on forge=forgejo
+exit=1
+$ FM_HOME=$LAB bin/fm-brief.sh adv-n1 demo --mode local-only --base-branch -dev
+error: fm-brief.sh --base-branch: base branch '-dev' is not a valid git branch name
+exit=1
+$ FM_HOME=$LAB bin/fm-brief.sh adv-n2 demo --mode local-only --base-branch 'bad..name'
+error: fm-brief.sh --base-branch: base branch 'bad..name' is not a valid git branch name
+exit=1
+$ FM_HOME=$LAB bin/fm-brief.sh adv-ok1 demo --mode no-mistakes --base-branch dev
+scaffolded: $LAB/data/adv-ok1/brief.md (ship, mode=no-mistakes; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+$ FM_HOME=$LAB bin/fm-brief.sh adv-ok2 demo --mode direct-PR --base-branch dev
+scaffolded: $LAB/data/adv-ok2/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+
+# rule 1 / DoD target lines of the accepted PR-mode briefs:
+1. Never push to the base branch `dev` or the default branch (push only your `fm/adv-ok2` branch). Never merge a PR.
+When it is implemented and committed, push your branch and open a PR with `gh-axi` that is ready for review, not a draft, against the base branch `dev` (`--base dev`), not the repository default.
+1. Never push to the base branch `dev` or the default branch. Never merge a PR.

@@ -1,0 +1,12 @@
+# M. merge-resolved fm_dod_block: upstream --closes alongside --base-branch
+$ FM_HOME=$LAB bin/fm-brief.sh adv-c1 demo --mode no-mistakes --base-branch dev --closes 42
+scaffolded: $LAB/data/adv-c1/brief.md (ship, mode=no-mistakes; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+27:1. Never push to the base branch `dev` or the default branch. Never merge a PR.
+60:   A decision or blocker you opened stays open until a `resolved` line carrying its exact key lands; a later `done:` or `working:` line never closes it, even when the answer is what started that work.
+99:Delivery contract: mode=no-mistakes closes=42
+105:This task's base branch is `dev`, not the repository default: pass `--base-branch dev` on every `no-mistakes axi run` that starts a run, so the pipeline rebases onto, opens its PR against, and watches CI for that branch.
+106:This task closes issue #42: pass `--closes 42` on every `no-mistakes axi run` that starts a run, including a new run after a failed or cancelled one, because a run started without it drops the closing reference from the PR body.
+$ FM_HOME=$LAB bin/fm-brief.sh adv-c2 demo --mode local-only --base-branch dev --closes 42
+error: fm-brief.sh --closes: a linked issue is carried by the no-mistakes pipeline only, not mode=local-only
+exit=1

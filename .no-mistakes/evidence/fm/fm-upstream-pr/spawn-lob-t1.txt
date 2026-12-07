@@ -1,0 +1,51 @@
+# Live spawn of a local-only ship on base dev (real bin/fm-spawn.sh, real Herdr lab session, real Treehouse pool under $LAB)
+# Verbatim output captured during the run; local paths replaced by $LAB.
+origin/HEAD before: refs/remotes/origin/main; origin/dev=464aa30 origin/main=729248d
+$ FM_HOME=$LAB HERDR_SESSION=fm-lab-lobase-411462-17506 TREEHOUSE_ROOT=$LAB/treehouse bin/fm-spawn.sh lob-t1 $LAB/projects/demo "sh $LAB/worker.sh lob-t1" --backend herdr --mode local-only --yolo off --base-branch dev
+spawn exit=0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home $LAB
+warning: herdr presentation parent is absent or ambiguous; using the ordinary flat layout without projection
+🌳 Setting up worktree...
+🌳 Leased worktree at $LAB/treehouse/.treehouse/demo-9d93f0/1/demo. Run 'treehouse return $LAB/treehouse/.treehouse/demo-9d93f0/1/demo' to release it.
+spawned lob-t1 harness=sh kind=ship mode=local-only yolo=off window=fm-lab-lobase-411462-17506:w1:p2 worktree=$LAB/treehouse/.treehouse/demo-9d93f0/1/demo
+
+# state/lob-t1.meta as published by the spawn
+window=fm-lab-lobase-411462-17506:w1:p2
+endpoint_task_id=lob-t1
+worktree=$LAB/treehouse/.treehouse/demo-9d93f0/1/demo
+project=$LAB/projects/demo
+harness=sh
+kind=ship
+mode=local-only
+yolo=off
+branch=fm/lob-t1
+tasktmp=/tmp/fm-lob-t1
+base_branch=dev
+model=default
+effort=default
+spawn_gen=s1796660563.427632.32027
+backend=herdr
+herdr_session=fm-lab-lobase-411462-17506
+herdr_workspace_id=w1
+herdr_tab_id=w1:t2
+herdr_pane_id=w1:p2
+
+# scripted stand-in worker log (ran inside the Herdr pane fm-spawn opened)
+worker cwd: $LAB/treehouse/.treehouse/demo-9d93f0/1/demo
+worker start HEAD: 464aa307115a75191f7f062031906be26e003be3 (dev work not on main)
+worker toplevel: $LAB/treehouse/.treehouse/demo-9d93f0/1/demo
+created branch fm/lob-t1
+committed 259c1e34cc71d7eee6e1d9a1a639ffab30c308f8
+appended done line
+
+# after the spawn
+origin/HEAD after: refs/remotes/origin/main      (project clone, untouched)
+refs/remotes/origin/main                          (task copy, untouched)
+259c1e3 (HEAD -> fm/lob-t1) add hello.txt for lob-t1
+464aa30 (origin/dev, dev) dev work not on main
+729248d (origin/main, origin/HEAD, main) initial on main
+
+# done acceptance (bin/fm-dod-lib.sh fm_dod_accept_ship_done, the gate fm-crew-state.sh calls once a harness pane reads idle;
+# a scripted sh worker never registers as an idle Herdr agent, so fm-crew-state.sh honestly read 'state: unknown · source: pane')
+accept exit=0
+local_done_head=259c1e34cc71d7eee6e1d9a1a639ffab30c308f8

@@ -1,0 +1,13 @@
+$ FM_HOME=$LAB bin/fm-teardown.sh lob-t1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home $LAB
+A new version of treehouse is available: v3.1.2 → v3.1.8
+Run "treehouse update" to update
+
+🌳 Worktree returned to pool.
+teardown lob-t1 complete (window fm-lab-lobase-411462-17506:w1:p2, worktree $LAB/treehouse/.treehouse/demo-9d93f0/1/demo)
+Backlog: lob-t1 just finished (this home keeps no markdown backlog at $LAB/data/backlog.md). Update $LAB/data/backlog.md - move lob-t1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit=0
+after: meta present? no; ship branch fm/lob-t1: deleted; local dev=259c1e3 main=729248d
+worktree $LAB/treehouse/.treehouse/demo-9d93f0/1/demo: HEAD=729248d branch=
+base  main  (repository default)
+1     available    $LAB/treehouse/.treehouse/demo-9d93f0/1/demo  (detached)

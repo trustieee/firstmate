@@ -1,0 +1,31 @@
+# J. spawn refusals for local-only base branches
+$ FM_HOME=$LAB bin/fm-spawn.sh lob-t5 $LAB/projects/demo <worker> --backend herdr --mode local-only --yolo off     # brief says Base branch: dev, flag omitted
+fm-gate-refuse: gate agent lifecycle permitted only against lab home $LAB
+error: $LAB/data/lob-t5/brief.md records a Base branch line but the spawn has no --base-branch; pass the brief's base with --base-branch or re-scaffold the brief without one
+exit=1 meta published: no
+$ FM_HOME=$LAB bin/fm-spawn.sh lob-t6 $LAB/projects/demo <worker> --backend herdr --mode local-only --yolo off --base-branch topic   # origin has no topic
+fatal: couldn't find remote ref refs/heads/topic
+error: could not fetch 'origin/topic' for pooled worktree '$LAB/treehouse/.treehouse/demo-9d93f0/1/demo'; refusing to launch from a potentially stale base
+warning: the worktree $LAB/treehouse/.treehouse/demo-9d93f0/1/demo stays leased to lob-t6 after the failed spawn; once inspected, run 'treehouse return --force $LAB/treehouse/.treehouse/demo-9d93f0/1/demo' from $LAB/projects/demo
+exit=1 meta published: no
+$ FM_HOME=$LAB bin/fm-spawn.sh lob-t5 $LAB/projects/demo <worker> --backend herdr --mode local-only --yolo off --base-branch main   # disagrees with the brief
+fm-gate-refuse: gate agent lifecycle permitted only against lab home $LAB
+error: $LAB/data/lob-t5/brief.md must record Base branch: main and no other Base branch line to spawn with --base-branch main; scaffold it with bin/fm-brief.sh --base-branch main
+exit=1 meta published: no
+base  main  (repository default)
+1     leased       $LAB/treehouse/.treehouse/demo-9d93f0/1/demo  (detached)  (held by lob-t6)
+# control: same missing-base refusal on a direct-PR ship (mode the base was always allowed on)
+fatal: couldn't find remote ref refs/heads/topic
+error: could not fetch 'origin/topic' for pooled worktree '$LAB/treehouse/.treehouse/demo-9d93f0/1/demo'; refusing to launch from a potentially stale base
+warning: herdr presentation cleanup could not verify the exact pane; refusing focus-unsafe pane close
+exit=1
+  herdr tab left: fm-lob-t6
+1     available    $LAB/treehouse/.treehouse/demo-9d93f0/1/demo  (detached)
+# rerun: the same local-only missing-base refusal with the same Herdr workspace state as the direct-PR control
+fatal: couldn't find remote ref refs/heads/topic
+error: could not fetch 'origin/topic' for pooled worktree '$LAB/treehouse/.treehouse/demo-9d93f0/1/demo'; refusing to launch from a potentially stale base
+warning: herdr presentation cleanup could not verify the exact pane; refusing focus-unsafe pane close
+exit=1
+  herdr tab left: fm-lob-t6
+1     available    $LAB/treehouse/.treehouse/demo-9d93f0/1/demo  (detached)
+  => cleanup follows the Herdr workspace state (a lone fresh tab is kept, a second tab is closed), not the delivery mode.

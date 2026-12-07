@@ -1,0 +1,23 @@
+# commits on the PR branch that upstream main lacks (ac3e1a56..6911fdf5)
+6911fdf5 author=trustieee <1885172+trustieee@users.noreply.github.com> committer=trustieee <1885172+trustieee@users.noreply.github.com> | Merge upstream main into fm/fm-upstream-pr
+40bee812 author=trustieee <1885172+trustieee@users.noreply.github.com> committer=trustieee <1885172+trustieee@users.noreply.github.com> | Merge upstream main into fm/fm-upstream-pr
+75efac75 author=trustieee <1885172+trustieee@users.noreply.github.com> committer=trustieee <1885172+trustieee@users.noreply.github.com> | no-mistakes(document): Align base-branch forge refusal and local landing wording
+b8fa0861 author=trustieee <1885172+trustieee@users.noreply.github.com> committer=trustieee <1885172+trustieee@users.noreply.github.com> | no-mistakes(document): Revert pipeline-added AGENTS.md base-branch wording
+05de0c0d author=trustieee <1885172+trustieee@users.noreply.github.com> committer=trustieee <1885172+trustieee@users.noreply.github.com> | no-mistakes(review): Resolve local landing base as refs/heads, reuse base validator
+045e0136 author=trustieee <1885172+trustieee@users.noreply.github.com> committer=trustieee <1885172+trustieee@users.noreply.github.com> | no-mistakes(document): Document local-only landing on a recorded base branch
+061f50ba author=trustieee <1885172+trustieee@users.noreply.github.com> committer=trustieee <1885172+trustieee@users.noreply.github.com> | feat(bin): let a local-only ship land on a named base branch
+
+# merge commit message
+Merge upstream main into fm/fm-upstream-pr
+
+Resolve the bin/fm-dod-lib.sh fm_dod_block conflict by taking upstream's
+new closes argument and locals alongside the local-only base-branch
+tracking and landing wording, keep upstream's linked-issue paragraph after
+the local-only base-branch sentence in docs/architecture.md, and run both
+upstream's new metadata-lock test and the recorded-base landing tests in
+tests/fm-merge-local.test.sh.
+
+# scan of PR-branch commit metadata + messages + feature diff for private markers
+matches in commit metadata/messages: 0
+matches in added diff lines: 0
+branch name: fm/fm-upstream-pr

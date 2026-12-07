@@ -1,0 +1,7 @@
+$ FM_HOME=$LAB bin/fm-brief.sh lob-t1 demo --mode local-only --base-branch dev --project $LAB/projects/demo
+scaffolded: $LAB/data/lob-t1/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+
+$ FM_HOME=$LAB bin/fm-brief.sh lon-t2 demo --mode local-only --project $LAB/projects/demo   # no-base control
+scaffolded: $LAB/data/lon-t2/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0

@@ -1,0 +1,35 @@
+# A. primary checkout on the default branch main while the task recorded base dev
+  refs: main=729248d dev=464aa30 fm/lob-t1=259c1e3 checkout=main dirty=0 origin/HEAD=origin/main
+$ FM_HOME=$LAB bin/fm-merge-local.sh lob-t1
+error: $LAB/projects/demo is on 'main', but task lob-t1 lands on its recorded base branch 'dev'; check out dev in $LAB/projects/demo before retrying, because the base named at intake is the landing branch and is not re-pointed here
+exit=1
+  refs: main=729248d dev=464aa30 fm/lob-t1=259c1e3 checkout=main dirty=0 origin/HEAD=origin/main
+
+# B. checkout on dev but dirty
+  refs: main=729248d dev=464aa30 fm/lob-t1=259c1e3 checkout=dev dirty=1 origin/HEAD=origin/main
+error: $LAB/projects/demo has a dirty working tree; refusing to merge into it
+exit=1
+  refs: main=729248d dev=464aa30 fm/lob-t1=259c1e3 checkout=dev dirty=0 origin/HEAD=origin/main
+
+# C. local dev advanced with a commit the ship lacks (not a fast-forward)
+  refs: main=729248d dev=4deebce fm/lob-t1=259c1e3 checkout=dev dirty=0 origin/HEAD=origin/main
+REFUSED: fm/lob-t1 is not a fast-forward of dev (it has diverged).
+Have the crewmate rebase fm/lob-t1 onto dev, then retry.
+exit=1
+  refs: main=729248d dev=4deebce fm/lob-t1=259c1e3 checkout=dev dirty=0 origin/HEAD=origin/main
+  (lab reset local dev back to origin/dev)
+  refs: main=729248d dev=464aa30 fm/lob-t1=259c1e3 checkout=dev dirty=0 origin/HEAD=origin/main
+
+# D. a tag named dev pointing at main (an ancestor) must not stand in for the branch
+  tag dev -> 729248d
+$ FM_HOME=$LAB bin/fm-review-diff.sh lob-t1 --stat   # opt-in present
+diff base: dev
+ hello.txt | 1 +
+ 1 file changed, 1 insertion(+)
+exit=0
+$ FM_HOME=$LAB bin/fm-merge-local.sh lob-t1
+merged fm/lob-t1 into local dev (464aa307115a75191f7f062031906be26e003be3 -> 259c1e3) in $LAB/projects/demo
+exit=0
+  refs: main=729248d dev=259c1e3 fm/lob-t1=259c1e3 checkout=dev dirty=0 origin/HEAD=origin/main
+  tag dev still -> 729248d; checkout files: README.md dev.txt hello.txt 
+  hello.txt in primary checkout: hello from lob-t1

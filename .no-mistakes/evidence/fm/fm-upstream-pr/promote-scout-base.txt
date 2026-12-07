@@ -1,0 +1,29 @@
+# L. a scout spawned on base dev, promoted to a local-only ship
+$ FM_HOME=$LAB bin/fm-spawn.sh lob-s7 $LAB/projects/demo "sh -c 'while :; do sleep 60; done'" --backend herdr --scout --base-branch dev
+spawned lob-s7 harness=sh kind=scout window=fm-lab-lobase-411462-17506:w6:p2 worktree=$LAB/treehouse/.treehouse/demo-9d93f0/1/demo
+spawn exit=0
+  scout meta: kind=scout base_branch=dev 
+$ FM_HOME=$LAB bin/fm-promote.sh lob-s7 --mode local-only --yolo off
+promoted lob-s7 to ship mode=local-only yolo=off (teardown protection restored)
+wrote ship instructions for mode=local-only: $LAB/data/lob-s7/ship-instructions.md
+next: FM_HOME=$LAB bin/fm-send.sh fm-lob-s7 "$(cat $LAB/data/lob-s7/ship-instructions.md)"
+exit=0
+  promoted meta: base_branch=dev kind=ship mode=local-only branch=fm/lob-s7 
+  ship-instructions.md lines naming the base:
+    11:3. Return to a clean copy of the base branch `dev`, then create your branch: `git checkout -b fm/lob-s7 --`.
+    30:1. Never push to any remote and never open a PR. Work only on your `fm/lob-s7` branch; firstmate handles the fast-forward of the local base branch `dev`.
+    38:This task's base branch is `dev`, not the repository default: keep your branch a clean fast-forward onto it - if `dev` has advanced, rebase onto it so the eventual landing stays a fast-forward - and never rebase onto the default branch.
+    40:The configured merge authority approves the ready branch, then firstmate fast-forwards the local base branch `dev` to it through the guarded landing path; the clone's default-branch record plays no part.
+  (stand-in worker follows ship-instructions: clean copy of dev, branch, commit, done)
+  done-gate exit=0
+$ FM_HOME=$LAB bin/fm-merge-local.sh lob-s7
+merged fm/lob-s7 into local dev (757f83212f7bed688925c957fc20d16f70cc89d4 -> f8e6ac4) in $LAB/projects/demo
+exit=0
+$ FM_HOME=$LAB bin/fm-teardown.sh lob-s7
+fm-gate-refuse: gate agent lifecycle permitted only against lab home $LAB
+
+🌳 Worktree returned to pool.
+teardown lob-s7 complete (window fm-lab-lobase-411462-17506:w6:p2, worktree $LAB/treehouse/.treehouse/demo-9d93f0/1/demo)
+Backlog: lob-s7 just finished (this home keeps no markdown backlog at $LAB/data/backlog.md). Update $LAB/data/backlog.md - move lob-s7 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit=0
+  after: dev log: f8e6ac4 add lob-s7.txt|757f832 add lob-t4.txt for lob-t4|259c1e3 add hello.txt for lob-t1|464aa30 dev work not on main|729248d initial on main| main=e5afd69 origin/HEAD=origin/main

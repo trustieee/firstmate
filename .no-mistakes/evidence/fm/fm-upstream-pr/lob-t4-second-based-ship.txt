@@ -1,0 +1,33 @@
+# I. second ship on dev after the first landing: worker follows the DoD (rebase onto local dev), then land + teardown
+  before: local dev=259c1e3 origin/dev=464aa30 main=729248d
+$ FM_HOME=$LAB bin/fm-spawn.sh lob-t4 $LAB/projects/demo "env REBASE_ONTO=dev sh $LAB/worker.sh lob-t4" --backend herdr --mode local-only --yolo off --base-branch dev
+spawned lob-t4 harness=env kind=ship mode=local-only yolo=off window=fm-lab-lobase-411462-17506:w3:p2 worktree=$LAB/treehouse/.treehouse/demo-9d93f0/1/demo
+spawn exit=0
+  worker: worker cwd: $LAB/treehouse/.treehouse/demo-9d93f0/1/demo
+  worker: worker start HEAD: 464aa307115a75191f7f062031906be26e003be3 (dev work not on main)
+  worker: worker toplevel: $LAB/treehouse/.treehouse/demo-9d93f0/1/demo
+  worker: created branch fm/lob-t4
+  worker: rebased onto local dev per DoD: now 259c1e34cc71d7eee6e1d9a1a639ffab30c308f8
+  worker: committed 757f83212f7bed688925c957fc20d16f70cc89d4
+  worker: appended done line
+  done-gate exit=0 local_done_head=757f83212f7bed688925c957fc20d16f70cc89d4
+$ FM_HOME=$LAB bin/fm-merge-local.sh lob-t4
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: 316s ago, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+merged fm/lob-t4 into local dev (259c1e34cc71d7eee6e1d9a1a639ffab30c308f8 -> 757f832) in $LAB/projects/demo
+exit=0
+$ FM_HOME=$LAB bin/fm-teardown.sh lob-t4
+fm-gate-refuse: gate agent lifecycle permitted only against lab home $LAB
+WARNING: watcher still down (same stale episode; last beat: 318s ago, grace 300s) - full banner already printed this episode.
+
+🌳 Worktree returned to pool.
+teardown lob-t4 complete (window fm-lab-lobase-411462-17506:w3:p2, worktree $LAB/treehouse/.treehouse/demo-9d93f0/1/demo)
+Backlog: lob-t4 just finished (this home keeps no markdown backlog at $LAB/data/backlog.md). Update $LAB/data/backlog.md - move lob-t4 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit=0
+  after: dev log: 757f832 add lob-t4.txt for lob-t4|259c1e3 add hello.txt for lob-t1|464aa30 dev work not on main|729248d initial on main|
+  main=729248d origin/HEAD=origin/main checkout=dev dirty=0
